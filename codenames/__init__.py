@@ -8,7 +8,7 @@ from flask_sqlalchemy import SQLAlchemy
 app = Flask(__name__)
 Compress(app)
 
-DEFAULT_GAME_MODES = 'pictures,classic_de,classic_en,classic_en-undercover'
+DEFAULT_GAME_MODES = 'pictures,classic_de,classic_en,classic_en-undercover,classic_he'
 
 app.config['GAME_MODES'] = os.getenv('GAME_MODES', DEFAULT_GAME_MODES).lower().split(',')
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', os.urandom(24).hex())

@@ -1,0 +1,20 @@
+---
+alwaysApply: true
+---
+
+# Port Configuration
+
+**User Preference: Always run the application on localhost port 5001**
+
+## Docker Port Mapping:
+- Container internal port: 5000 (defined in [Dockerfile](mdc:Dockerfile))
+- Host port: 5001 (user preference)
+- Docker run command: `docker run -p 5001:5000 ...`
+
+## Application Access:
+- URL: http://localhost:5001
+- Never use port 5000 for external access
+- Always map to port 5001 when running Docker containers
+
+## Memory Reference:
+This configuration is based on user memory preferences for consistent development environment.
