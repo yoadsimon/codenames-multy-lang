@@ -23,22 +23,15 @@ docker build -t codenames-hebrew .
 
 ### Running the application:
 ```bash
-docker run -p 5001:5000 -e GAME_MODES="pictures,classic_de,classic_en,classic_en-undercover,classic_he" codenames-hebrew
+docker run -p 5001:5000 -e GAME_MODES="pictures,classic_de,classic_en,classic_en-undercover,classic_he,classic_en-he" codenames-hebrew
 ```
 
 ### Running Python tools (like words_to_image.py):
 ```bash
-docker run --rm -v $(pwd):/app -w /app codenames-hebrew python tools/words_to_image.py
+docker run --rm -v $(pwd):/app -w /app codenames-hebrew python tools/words_to_image_bilingual.py
 ```
 
 ## Important Files:
 - [Dockerfile](mdc:Dockerfile) - Contains the build configuration
 - [requirements.txt](mdc:requirements.txt) - Python dependencies managed in Docker
-- [tools/words_to_image.py](mdc:tools/words_to_image.py) - Image generation script
-
-## Current Game Modes:
-- `pictures` - Picture-based game mode
-- `classic_de` - German language classic mode
-- `classic_en` - English language classic mode  
-- `classic_en-undercover` - English undercover variant
-- `classic_he` - Hebrew language classic mode (new)
+- [tools/words_to_image_bilingual.py](mdc:tools/words_to_image_bilingual.py) - Bilingual image generation script
