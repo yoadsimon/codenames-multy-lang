@@ -154,7 +154,8 @@ $(function() {
     $('.field-img').click(function(){
         if (spymaster == false && $(this).hasClass('clickedField') == false){
             socket.emit('field update', {
-                field_id: $(this)[0].id
+                field_id: $(this)[0].id,
+                game_id: $('#playground').data('game-id')
             });
             console.log('field update');
         }

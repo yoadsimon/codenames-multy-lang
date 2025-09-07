@@ -10,8 +10,12 @@ def reload(game_id):
 
 @socketio.on('connect')
 def connect():
-    join_room(session['game_id'])
-    emit('playground update', helper.get_playground(session['game_id']), to=request.sid)
+    # Safely handle initial connection before Flask session is populated
+    game_id = session.get('game_id')
+    if not game_id:
+        return
+    join_room(game_id)
+    emit('playground update', helper.get_playground(game_id), to=request.sid)
 
 
 @socketio.on('disconnect')
@@ -37,6 +41,8 @@ def disconnect():
 @socketio.on('join game')
 def join_game(data):
     game = models.Game.query.filter_by(id=session['game_id']).first()
+    # Ensure the socket joins the game room even if initial connect ran before session was set
+    join_room(session['game_id'])
     session['team'] = data['team']
     session['username'] = data['username']
 
@@ -65,9 +71,12 @@ def push_playground(spymaster=False):
 
 @socketio.on('field update')
 def update_playground(data):
-    field_id = data['field_id'].split('field-', 1)[1]
-
-    game = models.Game.query.filter_by(id=session['game_id']).first()
+    field_id = int(data['field_id'].split('field-', 1)[1])
+    # Accept game_id from client to ensure proper room context if session is missing
+    game_id = session.get('game_id') or int(str(data.get('game_id', 0)))
+    if not game_id:
+        return
+    game = models.Game.query.filter_by(id=game_id).first()
     field = game.fields.filter_by(id=field_id).first()
     field.hidden = False
 
@@ -88,4 +97,4 @@ def update_playground(data):
     elif game.score_blue == 0:
         emit('game won', 'blue', to=session['game_id'])
 
-    emit('playground update', helper.get_playground(session['game_id']), to=session['game_id'])
+    emit('playground update', helper.get_playground(game_id), to=game_id)

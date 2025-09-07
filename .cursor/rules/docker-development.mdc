@@ -1,0 +1,37 @@
+---
+alwaysApply: true
+description: Docker development workflow for codenames project
+---
+
+# Docker Development Workflow
+
+This project uses Docker for all development tasks. **Never use local Python environments or pip installations.**
+
+## Key Rules:
+
+1. **Always use Docker containers** for running the application
+2. **Never install Python packages locally** - all dependencies are managed through Docker
+3. **Use Docker for all Python scripts** including tools and utilities
+4. **Run the application on port 5001** (user preference)
+
+## Docker Commands:
+
+### Building the application:
+```bash
+docker build -t codenames-hebrew .
+```
+
+### Running the application:
+```bash
+docker run -p 5001:5000 -e GAME_MODES="pictures,classic_de,classic_en,classic_en-undercover,classic_he,classic_en-he" codenames-hebrew
+```
+
+### Running Python tools (like words_to_image.py):
+```bash
+docker run --rm -v $(pwd):/app -w /app codenames-hebrew python tools/words_to_image_bilingual.py
+```
+
+## Important Files:
+- [Dockerfile](mdc:Dockerfile) - Contains the build configuration
+- [requirements.txt](mdc:requirements.txt) - Python dependencies managed in Docker
+- [tools/words_to_image_bilingual.py](mdc:tools/words_to_image_bilingual.py) - Bilingual image generation script
